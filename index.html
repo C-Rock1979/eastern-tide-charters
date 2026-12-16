@@ -2672,6 +2672,7 @@ body.tour-locked{overflow:hidden}
     var upcoming=[];
     events.forEach(function(ev){
       if(!ev.start||!ev.start.date||isNaN(ev.start.date))return;
+      if((ev.summary||'').indexOf('🐟')!==-1||/booked|blocked|unavailable/i.test(ev.summary||''))return;
       expand(ev,horizon).forEach(function(d){
         if(d>=startOfToday)upcoming.push({
           title:ev.summary||'Open for charters',
