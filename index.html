@@ -395,6 +395,17 @@ section{padding:44px 0 8px}
 .cal-embed h3 svg{width:26px;height:26px;color:var(--gold2);flex:none}
 .cal-embed iframe{width:100%;height:520px;border:0;border-radius:12px;background:#fff;display:block}
 @media(max-width:560px){.cal-embed iframe{height:440px}}
+.btn-book-big{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;
+  min-height:76px;padding:18px 20px;margin-top:14px;border-radius:16px;text-decoration:none;
+  background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231603;
+  font-family:Oswald,sans-serif;font-size:24px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  text-align:center;box-shadow:0 12px 30px rgba(217,168,78,.4);
+  transition:transform .12s ease,filter .12s ease}
+.btn-book-big:active{transform:scale(.98)}
+.btn-book-big:hover{filter:brightness(1.07)}
+.btn-book-big svg{width:30px;height:30px;flex:none}
+.book-under{color:var(--cream-dim);font-size:16px;margin:12px 0 0;text-align:center}
+@media(max-width:560px){.btn-book-big{font-size:20px;min-height:68px}}
 
 /* ---------- Booking policy ---------- */
 .policy{margin-top:16px;border:1.5px solid rgba(217,168,78,.6);border-radius:var(--radius);
@@ -773,7 +784,7 @@ body.tour-locked{overflow:hidden}
 
 <div class="avail-banner" role="note">
   <span class="ab-title">Available Fishing Dates</span>
-  <span class="ab-dates"><a href="#weather" id="ab-open-link">See open dates &amp; forecast &#8595;</a> &middot; Call or text <a href="tel:+19192220988">(919) 222-0988</a> to book</span>
+  <span class="ab-dates"><a href="https://muse.ai/s/eastern-tide-charters-2-xyj7jpg0xs7xcxc/fpxzg1qjMo0ADMvI9zRyfzFYekY7p38aMGRQM-P4lpA" target="_blank" rel="noopener" id="ab-open-link">See open dates &#8595;</a> &middot; Call or text <a href="tel:+19192220988">(919) 222-0988</a> to book</span>
 </div>
 
 <header class="hero">
@@ -1082,13 +1093,9 @@ body.tour-locked{overflow:hidden}
     <div class="fc-grid">
       <div class="avail-card">
         <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15.5l2 2 4-4"/></svg>Open Dates</h3>
-        <p>Live from Capt. Chris's calendar — the next open dates are below. Pick one, then call or text to lock it in before weekends and prime tide days go.</p>
-        <div class="open-dates" id="open-dates" aria-live="polite">
-          <p class="open-dates-status" id="open-dates-status">Loading open dates&hellip;</p>
-          <ul class="open-dates-list" id="open-dates-list"></ul>
-          <p class="open-dates-hint" id="open-dates-hint" hidden>Tap an open date to request it</p>
-          <noscript><p class="open-dates-status">Call or text <a href="tel:+19192220988">(919) 222-0988</a> for available dates</p></noscript>
-        </div>
+        <p>Capt. Chris keeps one live calendar of open dates — tap the button to see what's open and grab your day before weekends and prime tide days go.</p>
+        <a class="btn-book-big" href="https://muse.ai/s/eastern-tide-charters-2-xyj7jpg0xs7xcxc/fpxzg1qjMo0ADMvI9zRyfzFYekY7p38aMGRQM-P4lpA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15.5l2 2 4-4"/></svg>See Open Dates &amp; Book Your Trip</a>
+        <p class="book-under">Tap to see which days are open and pick yours — Capt. Chris confirms every trip by text.</p>
         <div class="cta-row">
           <a class="btn btn-call" href="tel:+19192220988">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -1108,11 +1115,6 @@ body.tour-locked{overflow:hidden}
     </div>
     <div class="wx-days" id="wx-days"></div>
     <p class="wx-note" id="wx-note">Live forecast for New Bern, NC &middot; Data: Open-Meteo</p>
-    <div class="cal-embed">
-      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Availability Calendar</h3>
-      <iframe src="https://calendar.google.com/calendar/embed?src=e1468c6b42061a8716dc4593f62f1dc2d136e6a37dee6d9da7c1e242bb47eaaa%40group.calendar.google.com&amp;ctz=America%2FNew_York" title="Eastern Tide Charters availability calendar" loading="lazy"></iframe>
-      <p class="wx-note">Live calendar &middot; Eastern Tide Charters open dates &middot; Times shown in Eastern (America/New_York). If the calendar doesn't load, call or text (919) 222-0988 for available dates.</p>
-    </div>
   </section>
 
   <section id="book" aria-labelledby="book-h">
@@ -2799,241 +2801,6 @@ body.tour-locked{overflow:hidden}
       return r.json();
     }).then(render).catch(unavailable);
   }catch(e){unavailable();}
-})();
-</script>
-<script>
-// ---- Availability: live open dates from the charter's public
-// Google Calendar (iCal feed). Separate script block, fully guarded:
-// if the feed is empty or unreachable, the Open Dates card falls back
-// to the call/text line and nothing else on the page is affected.
-(function(){
-  var statusEl=document.getElementById('open-dates-status');
-  var listEl=document.getElementById('open-dates-list');
-  if(!statusEl||!listEl)return;
-  var FEED='https://calendar.google.com/calendar/ical/e1468c6b42061a8716dc4593f62f1dc2d136e6a37dee6d9da7c1e242bb47eaaa%40group.calendar.google.com/public/basic.ics';
-  var MAX_SHOW=8;
-
-  function fallback(){
-    statusEl.innerHTML='Pick your preferred date in the booking form below, or call/text <a href="tel:+19192220988">(919) 222-0988</a>';
-    listEl.innerHTML='';
-    var hint=document.getElementById('open-dates-hint');
-    if(hint)hint.hidden=true;
-  }
-
-  function unescapeText(s){
-    return String(s||'')
-      .replace(/\\n/gi,' ')
-      .replace(/\\,/g,',')
-      .replace(/\\;/g,';')
-      .replace(/\\\\/g,'\\')
-      .trim();
-  }
-  // Parse an iCalendar date/time value. Returns {date, allDay} or null.
-  // Handles VALUE=DATE, floating local times (TZID=America/New_York),
-  // and UTC times ending in Z.
-  function parseDate(value){
-    value=String(value||'').trim();
-    var m=value.match(/^(\d{4})(\d{2})(\d{2})$/);
-    if(m)return{date:new Date(+m[1],+m[2]-1,+m[3]),allDay:true};
-    m=value.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})(Z)?$/);
-    if(m){
-      if(m[7])return{date:new Date(Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+m[6])),allDay:false};
-      return{date:new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+m[6]),allDay:false};
-    }
-    return null;
-  }
-  var DAYMAP={SU:0,MO:1,TU:2,WE:3,TH:4,FR:5,SA:6};
-  function parseRRule(s){
-    var rule={};
-    String(s||'').split(';').forEach(function(part){
-      var kv=part.split('=');
-      if(kv.length===2)rule[kv[0].toUpperCase()]=kv[1];
-    });
-    return rule;
-  }
-  // Expand one event into occurrence start dates from its DTSTART,
-  // honouring a basic RRULE (DAILY/WEEKLY/MONTHLY/YEARLY with
-  // INTERVAL, COUNT, UNTIL and weekly BYDAY). Capped for safety.
-  function expand(ev,horizon){
-    var out=[ev.start.date];
-    if(!ev.rrule)return out;
-    var freq=(ev.rrule.FREQ||'').toUpperCase();
-    if(['DAILY','WEEKLY','MONTHLY','YEARLY'].indexOf(freq)===-1)return out;
-    var interval=parseInt(ev.rrule.INTERVAL,10)||1;
-    var count=parseInt(ev.rrule.COUNT,10)||0;
-    var until=ev.rrule.UNTIL?parseDate(ev.rrule.UNTIL):null;
-    var untilDate=until?until.date:null;
-    var byDays=null;
-    if(freq==='WEEKLY'&&ev.rrule.BYDAY){
-      byDays=ev.rrule.BYDAY.split(',').map(function(d){
-        return DAYMAP[d.replace(/^[+-]?\d+/,'').toUpperCase()];
-      }).filter(function(d){return d!=null;});
-      if(!byDays.length)byDays=null;
-    }
-    var produced=1,guard=0;
-    var cursor=new Date(ev.start.date.getTime());
-    while(guard++<600){
-      var next=new Date(cursor.getTime());
-      if(freq==='DAILY')next.setDate(next.getDate()+interval);
-      else if(freq==='WEEKLY'&&!byDays)next.setDate(next.getDate()+7*interval);
-      else if(freq==='WEEKLY'){
-        // Advance day by day to the next listed weekday; a new week
-        // only counts once we wrap past the start weekday.
-        var advanced=false;
-        for(var step=1;step<=7*interval;step++){
-          var cand=new Date(cursor.getTime());
-          cand.setDate(cand.getDate()+step);
-          if(byDays.indexOf(cand.getDay())!==-1){next=cand;advanced=true;break;}
-        }
-        if(!advanced)break;
-      }
-      else if(freq==='MONTHLY')next.setMonth(next.getMonth()+interval);
-      else if(freq==='YEARLY')next.setFullYear(next.getFullYear()+interval);
-      if(next.getTime()===cursor.getTime())break;
-      cursor=next;
-      if(untilDate&&cursor>untilDate)break;
-      if(cursor>horizon)break;
-      if(count&&produced>=count)break;
-      out.push(new Date(cursor.getTime()));
-      produced++;
-      if(count&&produced>=count)break;
-    }
-    return out;
-  }
-  function parseICS(text){
-    // Unfold continuation lines, then walk the VEVENT blocks.
-    var unfolded=String(text).replace(/\r\n[ \t]/g,'').replace(/\n[ \t]/g,'');
-    var lines=unfolded.split(/\r\n|\n|\r/);
-    var events=[],cur=null;
-    lines.forEach(function(line){
-      if(line==='BEGIN:VEVENT'){cur={};return;}
-      if(line==='END:VEVENT'){if(cur)events.push(cur);cur=null;return;}
-      if(!cur)return;
-      var idx=line.indexOf(':');
-      if(idx===-1)return;
-      var name=line.slice(0,idx).split(';')[0].toUpperCase();
-      var value=line.slice(idx+1);
-      if(name==='SUMMARY')cur.summary=unescapeText(value);
-      else if(name==='DTSTART')cur.start=parseDate(value);
-      else if(name==='RRULE')cur.rrule=parseRRule(value);
-    });
-    var now=new Date();
-    var startOfToday=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-    var horizon=new Date(now.getTime());
-    horizon.setMonth(horizon.getMonth()+12);
-    var upcoming=[];
-    events.forEach(function(ev){
-      if(!ev.start||!ev.start.date||isNaN(ev.start.date))return;
-      expand(ev,horizon).forEach(function(d){
-        if(d>=startOfToday)upcoming.push({
-          title:ev.summary||'Open for charters',
-          date:d,allDay:ev.start.allDay
-        });
-      });
-    });
-    upcoming.sort(function(a,b){return a.date-b.date;});
-    return upcoming;
-  }
-  function formatDate(ev){
-    var opts={weekday:'long',month:'long',day:'numeric',year:'numeric'};
-    var s=ev.date.toLocaleDateString('en-US',opts);
-    if(!ev.allDay){
-      s+=' · '+ev.date.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
-    }
-    return s;
-  }
-  function isoOf(d){
-    function p(n){return (n<10?'0':'')+n;}
-    return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
-  }
-  // Tapping an open date drops it into the booking form's Preferred
-  // date field and scrolls the visitor down to the form to finish
-  // the request.
-  function requestDate(iso){
-    var input=document.getElementById('bf-date');
-    if(input){
-      input.value=iso;
-      if(input.dispatchEvent){
-        try{input.dispatchEvent(new Event('change',{bubbles:true}));}catch(e){}
-      }
-    }
-    var book=document.getElementById('book');
-    if(book&&book.scrollIntoView){
-      var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      book.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
-    }
-    if(input){
-      input.classList.add('date-flash');
-      setTimeout(function(){input.classList.remove('date-flash');},2600);
-    }
-  }
-  listEl.addEventListener('click',function(e){
-    var li=e.target&&e.target.closest?e.target.closest('li[data-iso]'):null;
-    if(li)requestDate(li.getAttribute('data-iso'));
-  });
-  listEl.addEventListener('keydown',function(e){
-    if(e.key!=='Enter'&&e.key!==' ')return;
-    var li=e.target&&e.target.closest?e.target.closest('li[data-iso]'):null;
-    if(li){e.preventDefault();requestDate(li.getAttribute('data-iso'));}
-  });
-  function render(events){
-    var next=events.slice(0,MAX_SHOW);
-    if(!next.length){fallback();return;}
-    statusEl.textContent=next.length===1
-      ? 'Next open date:'
-      : 'Next '+next.length+' open dates:';
-    listEl.innerHTML=next.map(function(ev){
-      var li=document.createElement('li');
-      li.setAttribute('data-iso',isoOf(ev.date));
-      li.setAttribute('role','button');
-      li.setAttribute('tabindex','0');
-      li.setAttribute('aria-label','Request '+formatDate(ev)+' — fills in the booking form');
-      var d=document.createElement('span');
-      d.className='od-date';d.textContent=formatDate(ev);
-      var t=document.createElement('span');
-      t.className='od-title';t.textContent=ev.title;
-      var go=document.createElement('span');
-      go.className='od-go';go.setAttribute('aria-hidden','true');
-      go.textContent='Request →';
-      li.appendChild(d);li.appendChild(t);li.appendChild(go);
-      return li.outerHTML;
-    }).join('');
-    var hint=document.getElementById('open-dates-hint');
-    if(hint)hint.hidden=false;
-    // Point the top banner at the soonest opening.
-    var bannerLink=document.getElementById('ab-open-link');
-    if(bannerLink){
-      bannerLink.textContent='Next open: '+next[0].date.toLocaleDateString('en-US',
-        {weekday:'short',month:'short',day:'numeric'})+' — see all open dates ↓';
-    }
-  }
-  function fetchText(url){
-    var opts={};
-    var ctl=null;
-    try{
-      if(window.AbortController){
-        ctl=new AbortController();
-        opts.signal=ctl.signal;
-        setTimeout(function(){try{ctl.abort();}catch(e){}},12000);
-      }
-    }catch(e){opts={};}
-    return window.fetch(url,opts).then(function(r){
-      if(!r.ok)throw new Error('calendar '+r.status);
-      return r.text();
-    });
-  }
-  if(typeof window.fetch!=='function'){fallback();return;}
-  // Try the feed directly first; Google's iCal endpoint doesn't send
-  // CORS headers, so fall back to a read-only CORS proxy for the
-  // same feed before giving up.
-  var attempts=[FEED,'https://api.allorigins.win/raw?url='+encodeURIComponent(FEED)];
-  (function tryNext(i){
-    if(i>=attempts.length){fallback();return;}
-    fetchText(attempts[i]).then(function(text){
-      if(!/BEGIN:VCALENDAR/.test(text))throw new Error('not ical');
-      render(parseICS(text));
-    }).catch(function(){tryNext(i+1);});
-  })(0);
 })();
 </script>
 <style>@keyframes captRise{0%{transform:translate(-38vw,-52vh) scale(.25) rotate(-8deg);opacity:0}35%{opacity:1}70%{transform:translate(-6vw,-12vh) scale(1.08) rotate(3deg)}100%{transform:translate(0,0) rotateY(-8deg);opacity:1}}@keyframes castFly{0%{height:0;opacity:0}20%{opacity:1}100%{height:62vh;transform:rotate(24deg);opacity:.9}}</style><div id="capt-cast-popup" style="position:fixed;right:12px;bottom:72px;z-index:9999;width:128px;text-align:center;transform:perspective(600px) rotateY(-8deg);filter:drop-shadow(-18px 22px 18px rgba(0,0,0,.55));cursor:pointer;animation:captRise 1.5s cubic-bezier(.2,1.4,.3,1) both" onclick="document.querySelector('.tour-btn')?.click();this.remove()"><img src="capt-cast.webp" style="width:128px;height:171px;object-fit:contain"><div style="background:#d9a84e;color:#102a43;font-weight:700;border-radius:999px;padding:6px;margin-top:-18px;position:relative">🕸️ Take a Trip! 🐟</div></div><script src="asset-01.js"></script><script src="asset-02.js"></script><script src="asset-03.js"></script><script src="asset-04.js"></script><script src="asset-05.js"></script><script src="asset-06.js"></script><script src="asset-07.js"></script><script src="asset-08.js"></script><script src="asset-09.js"></script><script src="asset-10.js"></script><script src="asset-11.js"></script><script src="asset-12.js"></script><script src="asset-13.js"></script><script src="asset-14.js"></script><script src="asset-15.js"></script><script src="asset-16.js"></script><script src="asset-17.js"></script><script src="asset-18.js"></script><script src="asset-19.js"></script><script src="asset-20.js"></script><script src="asset-21.js"></script><script src="asset-22.js"></script><script src="asset-23.js"></script><script src="asset-apply.js"></script></body>
